@@ -43,24 +43,10 @@ const pts = (x, y, r) => Array.from({ length: 16 }, (_, i) => {
   return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`;
 }).join(' ');
 const star = (x, y, r, hole = 0) => `M${pts(x, y, r)}Z${hole ? `M${pts(x, y, hole)}Z` : ''}`;
-const mod = (n, m) => ((n % m) + m) % m;
-const tile = (x, y, p, col, row, live) => {
-  const n = mod(col * 7 + row * 11 + col * row * 3, 13);
-  return `<path class="t${n === 4 ? 4 : n % 4}${live ? ' live' : ''}"${live ? ` style="--d:${((col + row) * .12).toFixed(2)}s"` : ''} d="${star(x, y, p / 2 - 2.5, p / 5)}"/>`;
-};
-const wall = () => {
-  let out = '';
-  for (let row = -4; row <= 12; row++) for (let col = -4; col <= 12; col++) {
-    const x = col * 90, y = row * 90;
-    if (Math.hypot(x - 360, y - 360) > 325) out += tile(x, y, 90, col, row, row > -2 && row < 10 && col > -2 && col < 10);
-  }
-  return out;
-};
-const heroArt = `<svg class="art" viewBox="0 0 720 720" role="img" aria-label="${e(c.portrait.alt)}, framed by star-shaped tiles">
-<defs><clipPath id="s"><path d="${star(360, 360, 262)}"/></clipPath></defs>${wall()}
+const portrait = `<svg class="art" viewBox="40 40 640 640" role="img" aria-label="${e(c.portrait.alt)}, framed by star-shaped tiles">
+<defs><clipPath id="s"><path d="${star(360, 360, 262)}"/></clipPath></defs>
 <path class="ring r1" d="${star(360, 360, 300)}"/><path class="ring r2" d="${star(360, 360, 300)}"/>
 <g class="me-star"><path class="back" d="${star(360, 360, 274)}"/><image href="images/${e(c.portrait.image)}" x="98" y="98" width="524" height="524" preserveAspectRatio="xMidYMid slice" clip-path="url(#s)"/></g></svg>`;
-const strip = `<svg class="strip" viewBox="0 0 1440 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${Array.from({ length: 17 }, (_, i) => tile(i * 90, 45, 90, i, 3, true)).join('')}</svg>`;
 const bullet = `<svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="${star(50, 50, 50, 20)}"/></svg>`;
 
 // ---------- illustrations for the three services ----------
@@ -88,8 +74,10 @@ const piece = (folder, f) => {
 
 // ---------- sections: an empty one leaves the page and the menu ----------
 const shown = c.services.filter(x => x.folder && work(x.folder).length);
-const reel = c.services.flatMap(x => x.skills).map(x => `<span>${e(x)}</span>${bullet}`).join('');
+const reel = c.services.flatMap(x => x.skills).map(x => `<span>${e(x)}</span>`).join('');
+const arrow = '<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17L17 3M6 3h11v11"/></svg>';
 const sections = [
+  ['about', 'About', `<div class="about"><div><p class="lede">${e(c.title)}</p><p class="say">${e(c.intro)}</p></div>${portrait}</div>`, 'About me'],
   c.services.length && ['services', 'What I do', `<p class="say">${e(c.servicesIntro)}</p><div class="stack">${each(c.services, (x, i) => `<article class="panel p${i % 3}"><div class="words"><h3>${e(x.title)}</h3>${each(x.text, p => `<p>${e(p)}</p>`)}
 <ul class="chips">${each(x.skills, k => `<li>${e(k)}</li>`)}</ul></div><div class="pic">${arts[x.art]?.() || ''}</div></article>`)}</div>
 <div class="more">${each(c.moreSkills, g => `<section><h3>${e(g.group)}</h3><p>${e(g.items.join(', '))}</p></section>`)}</div>`, 'What I do'],
@@ -107,38 +95,33 @@ const sections = [
 <h3>${e(x.title)}</h3><p>${e(x.issuer)}${x.date ? `, ${when(x.date)}` : ''}</p>${x.verify ? `<p><a href="${e(x.verify)}" target="_blank" rel="noopener">Verify on Coursera</a></p>` : ''}</article>`)}</div>`, 'Certificates and achievements'],
   c.community.length && ['community', 'Community', `<p class="say">${e(c.communityIntro)}</p><div class="comm">${each([...c.community].sort(newest('date')), x => `<article class="rise">${x.logo ? img(x.logo, `${x.organisation} logo`) : ''}<div><h3>${e(x.title)}</h3><p class="org">${e(x.organisation)}${x.date ? `, ${when(x.date)}` : ''}</p><p>${e(x.text)}</p></div></article>`)}</div><p class="say end">${e(c.communityOutro)}</p>`, 'Volunteering, leadership and community'],
 ].filter(Boolean);
-const themes = [['lapis', 'Lapis'], ['pomegranate', 'Pomegranate'], ['saffron', 'Saffron']];
 
 const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: c.name, description: c.title, email: `mailto:${c.email}`, sameAs: [c.linkedin], ...(siteUrl && { url: siteUrl + '/' }) }).replace(/</g, '\\u003c');
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>${e(c.name)}</title>
-<meta name="claude:search" content="Personal portfolio website of ${e(c.name)}: education, experience, design, teaching and translation services, certificates and contact details. Visitors can filter jobs and certificates and enlarge certificate images. Animated star-shaped tile artwork with three colour themes to choose from. Also called a CV site or online resume.">
+<meta name="claude:search" content="Personal portfolio website of ${e(c.name)}: education, experience, design, teaching and translation services, certificates and contact details. Visitors can filter jobs and certificates and enlarge certificate images. Dark teal with lime accents, large centred headlines and gentle animation. Also called a CV site or online resume.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${e(`${c.name}. ${c.title}. ${c.roles.join(', ')}.`)}">
 <meta property="og:title" content="${e(c.name)}"><meta property="og:description" content="${e(c.title)}"><meta property="og:type" content="website">
 ${siteUrl ? `<link rel="canonical" href="${e(siteUrl)}/"><meta property="og:url" content="${e(siteUrl)}/"><meta property="og:image" content="${e(siteUrl)}/images/${e(c.portrait.image)}">` : ''}
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="#1d3aa8" points="${pts(50, 50, 50)}"/><polygon fill="#fff" points="${pts(50, 50, 20)}"/></svg>`)}">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Reem+Kufi:wght@500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="#b9ff5a" points="${pts(50, 50, 50)}"/><polygon fill="#032b2b" points="${pts(50, 50, 20)}"/></svg>`)}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Vazirmatn:wght@600&display=swap">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">${person}</script>
-<script>try{document.documentElement.dataset.look=localStorage.getItem('look')||'lapis'}catch{}</script></head><body>
+<script type="application/ld+json">${person}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="me" href="#top">${e(c.name)}</a>
+<header><a class="me" href="#top">${bullet}<span>${e(c.name).replace(' ', '<br>')}</span></a>
 <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main">${each(sections.filter(s => s[1]), s => `<a href="#${s[0]}">${s[1]}</a>`)}<a href="#contact">Contact</a></nav></header>
+<nav id="nav" aria-label="Main">${each(sections.filter(s => s[1]), s => `<a href="#${s[0]}">${s[1]}</a>`)}</nav><a class="btn cta" href="#contact">Get in touch${arrow}</a></header>
 <main id="main">
-<div class="hero" id="top"><div class="hi"><h1>${e(c.name).replace(' ', '<br>')}</h1><p class="title">${e(c.title)}</p>
-<ul class="roles">${each(c.roles, r => `<li>${bullet}${e(r)}</li>`)}</ul><p>${e(c.intro)}</p>
-<p class="acts"><a class="btn" href="#contact">Get in touch</a><a class="btn line" href="#${shown.length ? 'work' : 'services'}">See what I do</a></p>
-<div class="looks" role="group" aria-label="Colour theme">${each(themes, ([k, n]) => `<button type="button" data-look="${k}" aria-pressed="${k === 'lapis'}">${bullet}${n}</button>`)}<button type="button" id="still" aria-pressed="false">Pause motion</button></div></div>${heroArt}</div>
-<div class="reel" aria-hidden="true"><div>${reel}${reel}</div></div>
+<div class="hero" id="top"><img class="bg" src="images/${e(c.portrait.image)}" alt=""><div class="hi"><h1>${e(c.name)}</h1>
+<ul class="roll">${each(c.roles, (x, i) => `<li data-pos="${i}">${e(x)}</li>`)}</ul></div>
+<div class="reel" aria-hidden="true"><div>${reel}${reel}</div></div><button type="button" id="still" aria-pressed="false">Pause motion</button></div>
 ${each(sections, s => `<section class="band" id="${s[0]}"><div class="in"><h2>${s[3]}</h2>${s[2]}</div></section>`)}
 <section class="band" id="contact"><div class="in"><div><h2>Let’s connect</h2><p>${e(c.contactIntro)}</p></div>
 <div class="reach"><p class="small">Email</p><a class="big" href="mailto:${e(c.email)}">${e(c.email).replace('@', '<wbr>@')}</a>
-<p class="acts"><button type="button" class="btn" id="copy" data-copy="${e(c.email)}">Copy email address</button><a class="btn line" href="${e(c.linkedin)}" target="_blank" rel="noopener">LinkedIn profile</a></p></div></div></section>
+<p class="acts"><button type="button" class="btn" id="copy" data-copy="${e(c.email)}">Copy email address</button><a class="btn line" href="${e(c.linkedin)}" target="_blank" rel="noopener">LinkedIn profile${arrow}</a></p></div></div></section>
 </main>
-${strip}
 <footer><p>${e(c.name)}, ${e(c.title)}</p><p>© <span id="year">${new Date().getFullYear()}</span></p></footer>
 <dialog id="view" aria-labelledby="vt"><div><h2 id="vt"></h2><button type="button" id="close">Close</button></div><img id="vi" alt=""></dialog>
 <script src="main.js"></script></body></html>`;

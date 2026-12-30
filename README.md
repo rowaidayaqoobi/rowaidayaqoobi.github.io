@@ -10,9 +10,9 @@ Everything on the site comes from the `content` folder. Change it, and the pages
 
 If something is wrong, such as a missing image or a badly written date, the build stops and names the problem. The published site stays as it was.
 
-## Colour themes
+## Colours
 
-Visitors can choose Lapis, Pomegranate or Saffron. The colours are at the top of `src/style.css`.
+The site uses one theme: dark teal with a lime accent. The colours are at the top of `src/style.css`.
 
 ## Publish with GitHub Pages
 

@@ -14,11 +14,10 @@
   nav.addEventListener('click', () => open(false));
   addEventListener('keydown', ev => { if (ev.key === 'Escape') open(false); });
 
-  // Colour themes
-  const looks = all('[data-look]:not(html)');
-  const look = k => { root.dataset.look = k; looks.forEach(b => b.setAttribute('aria-pressed', b.dataset.look === k)); };
-  look(looks.some(b => b.dataset.look === root.dataset.look) ? root.dataset.look : 'lapis');
-  looks.forEach(b => b.addEventListener('click', () => { change(() => look(b.dataset.look)); keep('look', b.dataset.look); }));
+  // The menu bar turns solid once the page moves
+  const bar = document.querySelector('header'), solid = () => bar.classList.toggle('solid', scrollY > 40);
+  addEventListener('scroll', solid, { passive: true });
+  solid();
 
   // Pause every moving part
   const still = $('still');
@@ -26,18 +25,17 @@
   pause(kept('still') === '1');
   still.addEventListener('click', () => { pause(!root.classList.contains('still')); keep('still', root.classList.contains('still') ? '1' : '0'); });
 
-  // Tiles spin when touched
-  const spin = ev => {
-    const t = ev.target.closest?.('.live');
-    if (t && moving() && !t.spinning) t.animate && (t.spinning = t.animate([{ transform: 'rotate(0) scale(1)' }, { transform: 'rotate(90deg) scale(.6)' }, { transform: 'rotate(180deg) scale(1)' }], { duration: 900, easing: 'ease-in-out' })).finished.finally(() => { t.spinning = null; });
-  };
-  all('.art,.strip').forEach(a => { a.addEventListener('pointerover', spin); a.addEventListener('pointerdown', spin); });
+  // Roles take turns at the top of the list
+  const hero = $('top'), roles = all('.roll li');
+  setInterval(() => {
+    if (moving() && !hero.classList.contains('rest')) roles.forEach(x => { x.dataset.pos = (+x.dataset.pos + roles.length - 1) % roles.length; });
+  }, 2400);
 
   // Things glide into place as they arrive, and moving parts rest off screen
   const rise = new IntersectionObserver(seen => { for (const s of seen) if (s.isIntersecting) { s.target.classList.add('in-view'); rise.unobserve(s.target); } }, { rootMargin: '0px 0px -8% 0px' });
   all('.rise,.photo').forEach(x => { x.classList.add('wait'); rise.observe(x); });
   const rest = new IntersectionObserver(seen => { for (const s of seen) s.target.classList.toggle('rest', !s.isIntersecting); });
-  all('.hero,.reel,.pic,.strip').forEach(x => rest.observe(x));
+  all('.hero,.about,.pic').forEach(x => rest.observe(x));
 
   // The experience line fills as you read
   const jobs = $('jobs');
