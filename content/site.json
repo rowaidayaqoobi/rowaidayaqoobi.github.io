@@ -1,0 +1,266 @@
+{
+  "name": "Rowaida Yaqoobi",
+  "title": "Student at the American University of Afghanistan (AUAF)",
+  "roles": [
+    "English educator",
+    "Graphic designer",
+    "Translator"
+  ],
+  "intro": "I am a Computer Science student at the American University of Afghanistan with a passion for education, technology, creativity and community development. My professional background includes English language teaching, graphic design and translation.",
+  "portrait": {
+    "image": "portrait.jpg",
+    "alt": "Portrait of Rowaida Yaqoobi at a desk"
+  },
+  "email": "rowaidayaqoobi0@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/rowaida-yaqoobi-8ab8752b6/",
+  "education": [
+    {
+      "school": "American University of Afghanistan (AUAF)",
+      "award": "Bachelor of Science in Computer Science",
+      "status": "Currently pursuing",
+      "text": "My academic journey focuses on developing analytical thinking, problem-solving abilities, technological knowledge and research skills. I am committed to academic excellence, continuous learning and personal and professional development.",
+      "photo": "auaf-campus.jpg",
+      "photoAlt": "Entrance of the American University of Afghanistan building",
+      "logo": "logo-auaf.jpg"
+    },
+    {
+      "school": "Hazrat Maryam High School",
+      "award": "High School Certificate",
+      "status": "Completed",
+      "text": "Completed my secondary education at Hazrat Maryam High School, where I developed a strong academic foundation, intellectual curiosity and a commitment to higher education and continuous learning."
+    }
+  ],
+  "experienceIntro": "My professional journey encompasses English language education, graphic design and translation. These experiences have strengthened my communication, creativity, adaptability and professional skills.",
+  "experience": [
+    {
+      "role": "English Language Teacher",
+      "organisation": "Bahar English & AI Academy",
+      "category": "Teaching",
+      "current": true,
+      "logo": "logo-bahar.jpg",
+      "points": [
+        "Deliver engaging online English language lessons.",
+        "Develop structured lesson plans tailored to different proficiency levels.",
+        "Create educational materials, examinations and interactive learning activities.",
+        "Assess students' progress and provide individualized feedback.",
+        "Help learners develop confidence, fluency and communication skills."
+      ]
+    },
+    {
+      "role": "English Language Teacher",
+      "organisation": "CIQ Academy",
+      "place": "Pakistan",
+      "type": "Part-time",
+      "category": "Teaching",
+      "start": "2023-09",
+      "end": "2023-12",
+      "logo": "logo-ciq.jpg",
+      "points": [
+        "Delivered English language instruction to students.",
+        "Developed engaging classroom activities and learning materials.",
+        "Supported students in improving their grammar, vocabulary and communication skills."
+      ]
+    },
+    {
+      "role": "Translator",
+      "organisation": "Various organizations, including CIQ",
+      "place": "Pakistan",
+      "category": "Translation",
+      "start": "2023-01",
+      "end": "2023-12",
+      "logo": "logo-ciq.jpg",
+      "points": [
+        "Provided translation and interpretation services during meetings and in healthcare settings.",
+        "Facilitated effective communication across language barriers.",
+        "Maintained accuracy, professionalism and confidentiality."
+      ]
+    },
+    {
+      "role": "Graphic Designer",
+      "organisation": "CIQ Academy",
+      "category": "Design",
+      "logo": "logo-ciq.jpg",
+      "points": [
+        "Designed promotional posters, educational materials and social media graphics.",
+        "Combined creativity and visual communication to produce meaningful designs.",
+        "Used digital design tools to develop professional visual content."
+      ]
+    },
+    {
+      "role": "English Teacher",
+      "organisation": "Radian Higher Secondary School",
+      "category": "Teaching",
+      "points": [
+        "Delivered English language lessons to secondary school students.",
+        "Prepared educational materials and classroom activities.",
+        "Supported students in developing their language proficiency."
+      ]
+    }
+  ],
+  "certificatesIntro": "I am committed to continuous learning and professional development. These programs strengthened my work in leadership, graphic design and online education. Select a certificate to see it in full.",
+  "certificates": [
+    {
+      "title": "Aspire Leaders Program",
+      "issuer": "Aspire Institute",
+      "date": "2026-04",
+      "category": "Leadership",
+      "image": "cert-aspire.jpg"
+    },
+    {
+      "title": "Advanced Certificate in Graphic Design",
+      "issuer": "Mentee",
+      "date": "2025-10",
+      "category": "Graphic design",
+      "image": "cert-mentee.jpg"
+    },
+    {
+      "title": "How to Teach Online: Introduction",
+      "issuer": "Darakht-e Danesh",
+      "date": "2025-10",
+      "category": "Teaching",
+      "image": "cert-darakht.jpg"
+    },
+    {
+      "title": "Ultimate Graphic Design Course",
+      "issuer": "Packt via Coursera",
+      "date": "2025-01",
+      "category": "Graphic design",
+      "image": "cert-packt.jpg",
+      "verify": "https://coursera.org/verify/20TEJF0CL5GB"
+    }
+  ],
+  "communityIntro": "I believe education, leadership and community engagement are powerful tools for creating positive change. I am passionate about contributing to initiatives that promote accessible education, personal development and meaningful opportunities for others.",
+  "community": [
+    {
+      "title": "Attendance Coordinator, volunteer",
+      "organisation": "Afghanistan Online Academy",
+      "date": "2025",
+      "logo": "logo-aoa.jpg",
+      "text": "Contributed to the academy's educational activities by supporting attendance coordination and student engagement. Received a Certificate of Appreciation in recognition of my contribution."
+    },
+    {
+      "title": "Leadership development",
+      "organisation": "Aspire Leaders Program",
+      "date": "2026",
+      "logo": "logo-aspire.jpg",
+      "text": "Participated in a leadership development program to strengthen my leadership abilities, professional development and understanding of global challenges."
+    }
+  ],
+  "communityOutro": "I aspire to continue contributing to educational and community initiatives that empower individuals and create meaningful social impact.",
+  "contactIntro": "I am always open to meaningful connections, professional collaborations, internship opportunities and new learning experiences. Whether you are interested in education, technology, graphic design or community development, I would be delighted to connect and explore opportunities to collaborate.",
+  "servicesIntro": "My multidisciplinary background combines education, technology, visual communication and language services.",
+  "services": [
+    {
+      "title": "Graphic design",
+      "art": "design",
+      "folder": "design",
+      "text": [
+        "Graphic design is one of my creative passions. I enjoy transforming ideas into meaningful visual content by combining creativity, typography, color and effective communication.",
+        "My work includes educational materials, promotional posters, social media graphics and branding designs. Through tools such as Adobe Photoshop, Adobe Illustrator and Canva, I aim to create visually engaging and purposeful designs."
+      ],
+      "textWhenFilled": "This collection showcases selected projects that reflect my creativity, attention to detail and passion for visual communication.",
+      "skills": [
+        "Adobe Photoshop",
+        "Adobe Illustrator",
+        "Canva",
+        "Poster Design",
+        "Social Media Design",
+        "Branding and Creative Design"
+      ]
+    },
+    {
+      "title": "English teaching",
+      "art": "teaching",
+      "folder": "teaching",
+      "text": [
+        "As an English language educator at Bahar English & AI Academy, I am passionate about creating engaging, interactive and supportive learning experiences.",
+        "My teaching approach focuses on developing students' grammar, vocabulary, speaking skills, confidence and practical communication abilities.",
+        "I design structured lesson plans, educational presentations, interactive exercises and assessments tailored to different proficiency levels and individual learning needs."
+      ],
+      "textWhenFilled": "This collection highlights selected teaching materials, educational activities and professional experiences that reflect my commitment to effective and accessible education.",
+      "skills": [
+        "English Language Teaching",
+        "Lesson Planning",
+        "Curriculum Development",
+        "Online Teaching",
+        "Educational Content Development",
+        "Student Assessment",
+        "Classroom Management"
+      ]
+    },
+    {
+      "title": "Translation",
+      "art": "translation",
+      "folder": "translation",
+      "text": [
+        "I work between English and Persian, in writing and in person, so that people can understand each other clearly.",
+        "My experience includes interpreting during meetings and in healthcare settings, where accuracy, professionalism and confidentiality matter most."
+      ],
+      "skills": [
+        "English–Persian Translation",
+        "Interpretation",
+        "Proofreading and Editing",
+        "Cross-cultural Communication",
+        "Written and Verbal Communication"
+      ]
+    }
+  ],
+  "words": [
+    [
+      "Hello",
+      "سلام"
+    ],
+    [
+      "Book",
+      "کتاب"
+    ],
+    [
+      "Light",
+      "نور"
+    ],
+    [
+      "Friend",
+      "دوست"
+    ]
+  ],
+  "moreSkills": [
+    {
+      "group": "Technology and digital literacy",
+      "items": [
+        "Programming Fundamentals",
+        "Digital Learning Platforms",
+        "Educational Technology",
+        "Online Research"
+      ]
+    },
+    {
+      "group": "Leadership and interpersonal skills",
+      "items": [
+        "Leadership",
+        "Critical Thinking",
+        "Teamwork and Collaboration",
+        "Creativity",
+        "Adaptability"
+      ]
+    }
+  ],
+  "processIntro": "Lessons, designs and translations are different kinds of work, but I approach each of them with the same care.",
+  "process": [
+    {
+      "title": "Understand",
+      "text": "I start with the people involved: a learner's level and goals, a design's audience, or what each side of a conversation needs to know."
+    },
+    {
+      "title": "Plan",
+      "text": "I turn that into a clear structure, such as a step-by-step lesson, a layout with one main message, or the right terms for the subject."
+    },
+    {
+      "title": "Create",
+      "text": "I produce the lesson, visual or translation with attention to detail, choosing the tools and format that suit its purpose."
+    },
+    {
+      "title": "Review",
+      "text": "I check the result, listen to feedback and refine it, so that it is accurate, useful and easy to understand."
+    }
+  ]
+}
