@@ -8,11 +8,12 @@
   ],
   "intro": "I am a Computer Science student at the American University of Afghanistan with a passion for education, technology, creativity and community development. My professional background includes English language teaching, graphic design and translation.",
   "portrait": {
-    "image": "portrait.jpg",
-    "alt": "Portrait of Rowaida Yaqoobi at a desk"
+    "image": "portrait.png",
+    "alt": "Illustration of a woman in a headscarf and blazer working on a laptop"
   },
   "email": "rowaidayaqoobi0@gmail.com",
   "linkedin": "https://www.linkedin.com/in/rowaida-yaqoobi-8ab8752b6/",
+  "instagram": "https://www.instagram.com/p/DYe2ugao2Po/",
   "education": [
     {
       "school": "American University of Afghanistan (AUAF)",
@@ -166,7 +167,8 @@
         "Poster Design",
         "Social Media Design",
         "Branding and Creative Design"
-      ]
+      ],
+      "workTitle": "Poster design"
     },
     {
       "title": "English teaching",
@@ -186,7 +188,9 @@
         "Educational Content Development",
         "Student Assessment",
         "Classroom Management"
-      ]
+      ],
+      "workTitle": "Teaching English online",
+      "workNote": "These photos are from my live lessons on video calls, where I share reading texts and class notes on screen. Participants’ details are blurred to protect their privacy."
     },
     {
       "title": "Translation",

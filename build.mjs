@@ -81,7 +81,7 @@ const sections = [
   c.services.length && ['services', 'What I do', `<p class="say">${e(c.servicesIntro)}</p><div class="stack">${each(c.services, (x, i) => `<article class="panel p${i % 3}"><div class="words"><h3>${e(x.title)}</h3>${each(x.text, p => `<p>${e(p)}</p>`)}
 <ul class="chips">${each(x.skills, k => `<li>${e(k)}</li>`)}</ul></div><div class="pic">${arts[x.art]?.() || ''}</div></article>`)}</div>
 <div class="more">${each(c.moreSkills, g => `<section><h3>${e(g.group)}</h3><p>${e(g.items.join(', '))}</p></section>`)}</div>`, 'What I do'],
-  shown.length && ['work', 'Work', each(shown, x => `<h3>${e(x.title)}</h3><p>${e(x.textWhenFilled)}</p><div class="shots">${each(work(x.folder), f => piece(x.folder, f))}</div>`), 'Selected work'],
+  shown.length && ['work', 'Work', each(shown, x => `<h3>${e(x.workTitle || x.title)}</h3>${[x.textWhenFilled, x.workNote].filter(Boolean).map(t => `<p>${e(t)}</p>`).join('')}<div class="shots ${e(x.folder)}">${each(work(x.folder), f => piece(x.folder, f))}</div>`), 'Selected work'],
   c.process.length && ['process', '', `<p class="say">${e(c.processIntro)}</p><ol class="steps">${each(c.process, x => `<li class="rise">${bullet}<h3>${e(x.title)}</h3><p>${e(x.text)}</p></li>`)}</ol>`, 'How I work'],
   c.experience.length && ['experience', 'Experience', `<div class="top"><p class="say">${e(c.experienceIntro)}</p>${filters('jobs', c.experience, 'Filter experience')}</div>
 <div id="jobs" class="jobs">${each([...c.experience].sort(newest('end')), x => `<article class="rise" data-cat="${e(x.category)}">${bullet}
@@ -100,12 +100,12 @@ const person = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Pers
 const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>${e(c.name)}</title>
-<meta name="claude:search" content="Personal portfolio website of ${e(c.name)}: education, experience, design, teaching and translation services, certificates and contact details. Visitors can filter jobs and certificates and enlarge certificate images. Dark teal with lime accents, large centred headlines and gentle animation. Also called a CV site or online resume.">
+<meta name="claude:search" content="Personal portfolio website of ${e(c.name)}: education, experience, design, teaching and translation services, certificates and contact details. Visitors can filter jobs and certificates and enlarge certificate images. Midnight navy with lime accents, large centred headlines and gentle animation. Also called a CV site or online resume.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${e(`${c.name}. ${c.title}. ${c.roles.join(', ')}.`)}">
 <meta property="og:title" content="${e(c.name)}"><meta property="og:description" content="${e(c.title)}"><meta property="og:type" content="website">
 ${siteUrl ? `<link rel="canonical" href="${e(siteUrl)}/"><meta property="og:url" content="${e(siteUrl)}/"><meta property="og:image" content="${e(siteUrl)}/images/${e(c.portrait.image)}">` : ''}
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="#b9ff5a" points="${pts(50, 50, 50)}"/><polygon fill="#032b2b" points="${pts(50, 50, 20)}"/></svg>`)}">
+<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="#b9ff5a" points="${pts(50, 50, 50)}"/><polygon fill="#14243a" points="${pts(50, 50, 20)}"/></svg>`)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Vazirmatn:wght@600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">${person}</script></head><body>
@@ -120,7 +120,7 @@ ${siteUrl ? `<link rel="canonical" href="${e(siteUrl)}/"><meta property="og:url"
 ${each(sections, s => `<section class="band" id="${s[0]}"><div class="in"><h2>${s[3]}</h2>${s[2]}</div></section>`)}
 <section class="band" id="contact"><div class="in"><div><h2>Let’s connect</h2><p>${e(c.contactIntro)}</p></div>
 <div class="reach"><p class="small">Email</p><a class="big" href="mailto:${e(c.email)}">${e(c.email).replace('@', '<wbr>@')}</a>
-<p class="acts"><button type="button" class="btn" id="copy" data-copy="${e(c.email)}">Copy email address</button><a class="btn line" href="${e(c.linkedin)}" target="_blank" rel="noopener">LinkedIn profile${arrow}</a></p></div></div></section>
+<p class="acts"><button type="button" class="btn" id="copy" data-copy="${e(c.email)}">Copy email address</button><a class="btn line" href="${e(c.linkedin)}" target="_blank" rel="noopener">LinkedIn profile${arrow}</a>${c.instagram ? `<a class="btn line" href="${e(c.instagram)}" target="_blank" rel="noopener">Instagram${arrow}</a>` : ''}</p></div></div></section>
 </main>
 <footer><p>${e(c.name)}, ${e(c.title)}</p><p>© <span id="year">${new Date().getFullYear()}</span></p></footer>
 <dialog id="view" aria-labelledby="vt"><div><h2 id="vt"></h2><button type="button" id="close">Close</button></div><img id="vi" alt=""></dialog>

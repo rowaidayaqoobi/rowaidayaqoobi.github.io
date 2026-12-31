@@ -12,7 +12,7 @@ If something is wrong, such as a missing image or a badly written date, the buil
 
 ## Colours
 
-The site uses one theme: dark teal with a lime accent. The colours are at the top of `src/style.css`.
+The site uses one theme: Midnight Navy (`#14243A`) with a lime accent. The colours are at the top of `src/style.css`.
 
 ## Publish with GitHub Pages
 
@@ -25,3 +25,7 @@ After that, every change saved to `main` is checked and published automatically.
 ## Build it on a computer
 
 Install Node.js 20 or newer, then run `node build.mjs`. The finished site is in `dist`, which any web host can serve.
+
+## Portrait
+
+`content/images/portrait.png` is a temporary illustration (source: `src/portrait.svg`). To use a photo, add a square image to `content/images` and change `portrait` in `site.json`.
