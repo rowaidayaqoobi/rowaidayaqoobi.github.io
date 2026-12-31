@@ -28,4 +28,4 @@ Install Node.js 20 or newer, then run `node build.mjs`. The finished site is in 
 
 ## Portrait
 
-`content/images/portrait.png` is a temporary illustration (source: `src/portrait.svg`). To use a photo, add a square image to `content/images` and change `portrait` in `site.json`.
+`content/images/rowaida-illustration.png` is a temporary illustration (source: `src/portrait.svg`). To use a photo, add a square image to `content/images` and change `portrait` in `site.json`.
