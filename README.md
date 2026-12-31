@@ -26,6 +26,10 @@ After that, every change saved to `main` is checked and published automatically.
 
 Install Node.js 20 or newer, then run `node build.mjs`. The finished site is in `dist`, which any web host can serve.
 
+## Logo
+
+`logo` in `site.json` names three files in `content/images`: `mark` (monogram, used in the menu), `full` (monogram and name, used in the footer) and `icon` (browser tab and phone home screen). The first two have transparent backgrounds with cream lettering so they read on the navy theme.
+
 ## Portrait
 
 To change the picture, add a square image (1200 pixels or larger) to `content/images` and change `portrait` in `site.json`.

@@ -15,6 +15,7 @@ const image = (f, where) => { if (f && !fs.existsSync(at('content/images', f))) 
 const month = (d, where) => { if (d && !/^\d{4}(-(0[1-9]|1[0-2]))?$/.test(d)) errors.push(`${where}: date "${d}" must look like 2026-04 or 2026`); };
 need(c, ['name', 'title', 'roles', 'intro', 'portrait', 'email', 'linkedin'], 'site');
 image(c.portrait?.image, 'portrait');
+if (c.logo) for (const k of ['mark', 'full', 'icon']) { need(c.logo, [k], 'logo'); image(c.logo[k], 'logo'); }
 for (const x of c.education) { need(x, ['school', 'award', 'text'], x.school || 'education'); image(x.photo, x.school); image(x.logo, x.school); }
 for (const x of c.experience) { const w = `${x.role} at ${x.organisation}`; need(x, ['role', 'organisation', 'category', 'points'], w); image(x.logo, w); month(x.start, w); month(x.end, w); }
 for (const x of c.certificates) { need(x, ['title', 'issuer', 'category'], x.title || 'certificate'); image(x.image, x.title); image(x.logo, x.title); month(x.date, x.title); }
@@ -105,12 +106,12 @@ const html = `<!DOCTYPE html>
 <meta name="description" content="${e(`${c.name}. ${c.title}. ${c.roles.join(', ')}.`)}">
 <meta property="og:title" content="${e(c.name)}"><meta property="og:description" content="${e(c.title)}"><meta property="og:type" content="website">
 ${siteUrl ? `<link rel="canonical" href="${e(siteUrl)}/"><meta property="og:url" content="${e(siteUrl)}/"><meta property="og:image" content="${e(siteUrl)}/images/${e(c.portrait.image)}">` : ''}
-<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="#b9ff5a" points="${pts(50, 50, 50)}"/><polygon fill="#14243a" points="${pts(50, 50, 20)}"/></svg>`)}">
+${c.logo ? `<link rel="icon" type="image/png" href="images/${e(c.logo.icon)}"><link rel="apple-touch-icon" href="images/${e(c.logo.icon)}">` : `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon fill="#b9ff5a" points="${pts(50, 50, 50)}"/><polygon fill="#14243a" points="${pts(50, 50, 20)}"/></svg>`)}">`}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Vazirmatn:wght@600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">${person}</script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="me" href="#top">${bullet}<span>${e(c.name).replace(' ', '<br>')}</span></a>
+<header><a class="me" href="#top">${c.logo ? `<img src="images/${e(c.logo.mark)}" alt="" width="328" height="240">` : bullet}<span>${e(c.name).replace(' ', '<br>')}</span></a>
 <button type="button" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main">${each(sections.filter(s => s[1]), s => `<a href="#${s[0]}">${s[1]}</a>`)}</nav><a class="btn cta" href="#contact">Get in touch${arrow}</a></header>
 <main id="main">
@@ -122,7 +123,7 @@ ${each(sections, s => `<section class="band" id="${s[0]}"><div class="in"><h2>${
 <div class="reach"><p class="small">Email</p><a class="big" href="mailto:${e(c.email)}">${e(c.email).replace('@', '<wbr>@')}</a>
 <p class="acts"><button type="button" class="btn" id="copy" data-copy="${e(c.email)}">Copy email address</button><a class="btn line" href="${e(c.linkedin)}" target="_blank" rel="noopener">LinkedIn profile${arrow}</a>${c.instagram ? `<a class="btn line" href="${e(c.instagram)}" target="_blank" rel="noopener">Instagram${arrow}</a>` : ''}</p></div></div></section>
 </main>
-<footer><p>${e(c.name)}, ${e(c.title)}</p><p>© <span id="year">${new Date().getFullYear()}</span></p></footer>
+<footer>${c.logo ? `<img src="images/${e(c.logo.full)}" alt="${e(c.name)} logo" width="673" height="560" loading="lazy">` : ''}<p>${e(c.name)}, ${e(c.title)}</p><p>© <span id="year">${new Date().getFullYear()}</span></p></footer>
 <dialog id="view" aria-labelledby="vt"><div><h2 id="vt"></h2><button type="button" id="close">Close</button></div><img id="vi" alt=""></dialog>
 <script src="main.js"></script></body></html>`;
 
